@@ -1,13 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>隱私權政策 (Privacy Policy)</title>
-</head>
-<body>
-  <div>
-     隱私權政策 (Privacy Policy)
+隱私權政策 (Privacy Policy)
 
   生效日期：202X年X月X日
 
@@ -56,6 +47,3 @@
   若您對本隱私權政策有任何疑問，請透過以下方式與我們聯繫：
    * 電子郵件： jiushijiu46@gmail.com
    * LINE官方： @rft0749y
-  </div>
-</body>
-</html>
