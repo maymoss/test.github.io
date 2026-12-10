@@ -1,784 +1,291 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-Hant-TW">
- <head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-  <meta content="#f7fafc" name="theme-color"/>
-  <meta content="Brooks 專案作品集，展示六壬趣味算命系統、Android 展示及官方網站開發案例。" name="description"/>
-  <link href="https://lanjiji.zapto.org/9ghfo-83t22-001.ico?v=2" rel="icon" type="image/x-icon"/>
-  <title>
-   專案作品集 | Brooks99
-  </title>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5ef">
+  <meta name="description" content="Brooks99 的個人作品集，收錄網頁工具、互動遊戲、Android 應用展示及企業官方網站。">
+  <link rel="icon" href="./9ghfo-83t22-001.ico" type="image/x-icon">
+  <title>Brooks99｜個人作品集</title>
+  <script defer src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js"></script>
   <style>
-    :root {
-        color-scheme:light;
-        --bg:#f7f9fc;
-        --paper:#fff;
-        --ink:#203049;
-        --muted:#69788c;
-        --line:#e4eaf1;
-        --primary:#3d719c;
-        --primary-light:#e9f2f9;
-        --mint:#eaf6f1;
-        --shadow:0 10px 35px rgba(30,59,88,.055)
+    :root { color-scheme: light; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #f6f5ef; color: #192523; font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif; }
+    :focus-visible { outline: 2px solid #467151; outline-offset: 4px; }
+    [v-cloak], [hidden] { display: none !important; }
+
+    .hero-grid {
+      background-image: linear-gradient(#b5dbc31a 1px, transparent 1px), linear-gradient(90deg, #b5dbc31a 1px, transparent 1px);
+      background-size: 29px 29px;
+      mask-image: radial-gradient(ellipse at 54% 50%, #000 24%, transparent 74%);
     }
-    * {
-        box-sizing:border-box
+    .orbit {
+      position: absolute;
+      inset: 50% auto auto 50%;
+      width: var(--diameter);
+      aspect-ratio: 1;
+      border: 1px solid #c3f18555;
+      border-radius: 50%;
+      transform: translate(-50%, -50%) rotate(-30deg) scaleY(.62);
     }
-    html {
-        scroll-behavior:smooth
+    .orbit::after {
+      content: "";
+      position: absolute;
+      top: var(--dot-y);
+      left: var(--dot-x);
+      width: 8px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: #d0f48d;
+      box-shadow: 0 0 16px #c3f18599;
     }
-    body {
-        margin:0;
-        background:var(--bg);
-        color:var(--ink);
-        font-family:"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
-        line-height:1.7
+    .project-preview { background: var(--preview-bg); color: var(--preview-ink); }
+    .project-preview::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-radial-gradient(circle at 60% 125%, transparent 0 22px, currentColor 23px, transparent 24px 43px);
+      opacity: .18;
+      pointer-events: none;
     }
-    a {
-        color:inherit
-    }
-    .container {
-        width:min(1120px,calc(100% - 40px));
-        margin:auto
-    }
-    .site-header {
-        background:rgba(255,255,255,.94);
-        border-bottom:1px solid var(--line)
-    }
-    .topbar {
-        min-height:78px;
-        display:flex;
-        align-items:center;
-        justify-content:space-between;
-        gap:20px
-    }
-    .brand {
-        display:flex;
-        align-items:center;
-        gap:12px;
-        text-decoration:none;
-        font-weight:800;
-        font-size:1.16rem;
-        letter-spacing:.02em
-    }
-    .brand-mark {
-        width:39px;
-        height:39px;
-        display:grid;
-        place-items:center;
-        border-radius:12px;
-        background:#e7f1f8;
-        color:#366b94;
-        font-size:1.25rem
-    }
-    .nav-link {
-        text-decoration:none;
-        font-size:.91rem;
-        font-weight:650;
-        color:#56697e
-    }
-    .nav-link:hover {
-        color:var(--primary)
-    }
-    .hero {
-        padding:74px 0 62px;
-        display:grid;
-        grid-template-columns:1.4fr .6fr;
-        align-items:center;
-        gap:35px
-    }
-    .eyebrow {
-        color:#4d829c;
-        font-weight:800;
-        letter-spacing:.11em;
-        font-size:.77rem
-    }
-    .hero h1 {
-        font-size:clamp(2.15rem,4.8vw,3.6rem);
-        line-height:1.28;
-        letter-spacing:-.045em;
-        margin:16px 0 20px
-    }
-    .hero h1 span {
-        color:#487ea3
-    }
-    .hero p {
-        color:var(--muted);
-        font-size:1.02rem;
-        max-width:600px;
-        margin:0
-    }
-    .hero-actions {
-        display:flex;
-        gap:12px;
-        flex-wrap:wrap;
-        margin-top:27px
-    }
-    .btn {
-        display:inline-flex;
-        align-items:center;
-        justify-content:center;
-        gap:9px;
-        min-height:45px;
-        padding:9px 19px;
-        border-radius:10px;
-        font-weight:700;
-        font-size:.92rem;
-        text-decoration:none;
-        transition:background .18s,transform .18s
-    }
-    .btn:hover {
-        transform:translateY(-2px)
-    }
-    .btn-primary {
-        background:#447b9e;
-        color:white
-    }
-    .btn-primary:hover {
-        background:#356a8d
-    }
-    .btn-outline {
-        background:#fff;
-        color:#3e617e;
-        border:1px solid #cfdce7
-    }
-    .btn-outline:hover {
-        background:#f0f6fa
-    }
-    .hero-art {
-        height:244px;
-        position:relative;
-        border-radius:26px;
-        background:linear-gradient(145deg,#e6f1f7,#e8f6ef);
-        border:1px solid #dceae9;
-        display:flex;
-        align-items:center;
-        justify-content:center;
-        overflow:hidden
-    }
-    .hero-art:before,.hero-art:after {
-        content:"";
-        position:absolute;
-        border:1px solid rgba(77,127,155,.15);
-        border-radius:50%;
-        width:280px;
-        height:280px
-    }
-    .hero-art:after {
-        width:185px;
-        height:185px
-    }
-    .art-window {
-        position:relative;
-        z-index:1;
-        width:190px;
-        padding:18px;
-        border-radius:17px;
-        background:white;
-        box-shadow:0 20px 35px rgba(57,106,139,.13);
-        transform:rotate(-7deg)
-    }
-    .art-dots {
-        display:flex;
-        gap:5px;
-        margin-bottom:15px
-    }
-    .art-dots i {
-        width:7px;
-        height:7px;
-        border-radius:50%;
-        background:#bfd7e5
-    }
-    .art-line {
-        height:9px;
-        background:#e5edf4;
-        border-radius:8px;
-        margin:9px 0
-    }
-    .art-line:nth-child(3) {
-        width:78%
-    }
-    .art-line:nth-child(4) {
-        width:55%;
-        background:#d6eadf
-    }
-    .section {
-        padding:14px 0 76px
-    }
-    .section-heading {
-        display:flex;
-        align-items:end;
-        justify-content:space-between;
-        gap:16px;
-        margin-bottom:24px
-    }
-    .section-kicker {
-        font-size:.77rem;
-        font-weight:800;
-        color:#5b8f91;
-        letter-spacing:.1em;
-        margin:0 0 4px
-    }
-    .section h2 {
-        font-size:clamp(1.5rem,3vw,2rem);
-        margin:0;
-        letter-spacing:-.03em
-    }
-    .section-description {
-        font-size:.89rem;
-        color:var(--muted);
-        margin:0
-    }
-    .grid {
-        display:grid;
-        grid-template-columns:repeat(2,minmax(0,1fr));
-        gap:20px
-    }
-    .project-card {
-        background:var(--paper);
-        border:1px solid var(--line);
-        border-radius:17px;
-        overflow:hidden;
-        box-shadow:var(--shadow);
-        display:flex;
-        flex-direction:column;
-        transition:transform .2s,box-shadow .2s
-    }
-    .project-card:hover {
-        transform:translateY(-3px);
-        box-shadow:0 18px 40px rgba(30,59,88,.095)
-    }
-    .preview {
-        height:157px;
-        display:flex;
-        align-items:center;
-        justify-content:center
-    }
-    .preview-cyan {
-        background:linear-gradient(135deg, #e8f4f8 0%, #e0edf6 100%)
-    }
-    .preview-blue {
-        background:#e9f1fc
-    }
-    .preview-violet {
-        background:#f0edfa
-    }
-    .preview-green {
-        background:#e8f5f0
-    }
-    .preview-amber {
-        background:#faf2e6
-    }
-    .preview-icon, .preview-icon img {
-        width:100px;
-        height:100px;
-        display:grid;
-        place-items:center;
-        background:rgba(255,255,255,.75);
-        border:1px solid rgba(255,255,255,.9);
-        border-radius:18px;
-        font-size:2rem;
-        box-shadow:0 10px 22px rgba(48,70,94,.06);
-        object-fit:contain;
-        padding:12px
-    }
-    .card-content {
-        padding:23px 25px 24px;
-        display:flex;
-        flex-direction:column;
-        flex:1
-    }
-    .card-meta {
-        display:flex;
-        gap:7px;
-        margin-bottom:11px;
-        flex-wrap:wrap
-    }
-    .tag {
-        font-size:.72rem;
-        padding:3px 9px;
-        background:#eef4fa;
-        border-radius:6px;
-        color:#537895;
-        font-weight:700
-    }
-    .tag-alt {
-        background:#eef7f3;
-        color:#558c77
-    }
-    .tag-ai {
-        background:#e6f6f5;
-        color:#2b7a78
-    }
-    .project-card h3 {
-        font-size:1.17rem;
-        line-height:1.4;
-        margin:0 0 9px
-    }
-    .project-card p {
-        color:var(--muted);
-        font-size:.91rem;
-        margin:0 0 21px;
-        flex:1
-    }
-    .card-link {
-        font-weight:750;
-        color:#417a9c;
-        text-decoration:none;
-        font-size:.91rem;
-        display:inline-flex;
-        gap:8px;
-        align-items:center;
-        width:fit-content
-    }
-    .card-link:hover {
-        text-decoration:underline
-    }
-    .footer {
-        border-top:1px solid var(--line);
-        padding:27px 0 34px;
-        display:flex;
-        justify-content:space-between;
-        flex-wrap:wrap;
-        gap:10px;
-        color:var(--muted);
-        font-size:.84rem
-    }
-    .footer p {
-        margin:0
-    }
-    :focus-visible {
-        outline:3px solid #83b6d9;
-        outline-offset:3px
-    }
-    @media(max-width:760px) {
-        .hero {
-            grid-template-columns:1fr;
-            padding:50px 0 42px
-        }
-        .hero-art {
-            height:170px
-        }
-        .art-window {
-            transform:rotate(-4deg) scale(.8)
-        }
-        .grid {
-            grid-template-columns:1fr
-        }
-        .section-heading {
-            align-items:start;
-            flex-direction:column
-        }
-        .preview {
-            height:145px
-        }
-    }
-    @media(prefers-reduced-motion:reduce) {
-        html {
-            scroll-behavior:auto
-        }
-        *,*:before,*:after {
-            transition:none!important
-        }
-    }
-    .img-fluid {
-        width: 40px;
-        height: 40px;
-        border-radius: 50%;
-        object-fit: cover;
-        cursor: pointer;
-        padding: 0 !important;
-        background: transparent !important;
-        box-shadow: none !important;
-        border: none !important;
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
     }
   </style>
- </head>
- <body>
-  <header class="site-header">
-   <div class="container topbar">
-    <a class="brand" href="#top">
-     <span aria-hidden="true" class="brand-mark">
-      <img src="https://lanjiji.zapto.org/9ghfo-83t22-001.ico" alt="LOGO" class="img-fluid">
-     </span>
-     <span>
-      Brooks99
-      <span style="color:#74a69a">
-       .
-      </span>
-     </span>
-    </a>
-    <nav aria-label="主選單">
-     <a class="nav-link" href="#projects">
-      專案作品 ↓
-     </a>
-    </nav>
-   </div>
-  </header>
-  <main class="container" id="top">
-   <section aria-labelledby="hero-title" class="hero">
-    <div>
-     <div class="eyebrow">
-      WEB &amp; APP PORTFOLIO
-     </div>
-     <h1 id="hero-title">
-      讓每個想法，
-      <br/>
-      <span>
-       成為真正能使用的作品。
-      </span>
-     </h1>
-     <p>
-      這裡整理了我的互動網頁、Android 應用展示，以及企業官方網站。簡單瀏覽，點選作品即可了解更多。
-     </p>
-     <div class="hero-actions">
-      <a class="btn btn-primary" href="#projects">
-       瀏覽作品
-       <span aria-hidden="true">
-        ↓
-       </span>
+</head>
+<body id="top">
+  <p id="load-status" role="status" style="max-width: 72rem; margin: 1.5rem auto; padding-inline: 1.25rem;">正在載入作品集。若頁面沒有顯示，請確認網路可連線至 jsDelivr。</p>
+  <noscript><p>請啟用 JavaScript 以瀏覽作品集。</p></noscript>
+
+  <div id="app" v-cloak>
+    <header class="mx-auto flex min-h-18 max-w-6xl flex-wrap items-center justify-between gap-x-5 gap-y-3 px-5 py-3 sm:px-8">
+      <a href="#top" class="inline-flex items-center gap-2.5 text-lg font-black tracking-tight">
+        <span aria-hidden="true" class="grid size-8 place-items-center rounded-lg bg-[#1b3530] font-mono text-xs text-[#d1f492]">B.</span>
+        Brooks99
       </a>
-      <a class="btn btn-outline" href="https://lanjiji.zapto.org/liurenpro.html" rel="noopener noreferrer" target="_blank">
-       體驗最新作品 ↗
-      </a>
-     </div>
-    </div>
-    <div aria-hidden="true" class="hero-art">
-     <div class="art-window">
-      <div class="art-dots">
-       <i></i>
-       <i></i>
-       <i></i>
-      </div>
-      <div class="art-line"></div>
-      <div class="art-line"></div>
-      <div class="art-line"></div>
-      <div class="art-line"></div>
-     </div>
-    </div>
-   </section>
-   <section aria-labelledby="projects-title" class="section" id="projects">
-    <div class="section-heading">
-     <div>
-      <p class="section-kicker">
-       SELECTED WORKS
-      </p>
-      <h2 id="projects-title">
-       精選專案
-      </h2>
-     </div>
-     <p class="section-description">
-      5 個作品 · 點選卡片連結即可前往
-     </p>
-    </div>
-    <div class="grid">
-     <!-- 99名片管家 -->
-     <article class="project-card">
-      <div aria-hidden="true" class="preview preview-cyan">
-       <div class="preview-icon">
-        <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#356a8d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="2" y="5" width="20" height="14" rx="2"></rect>
-          <circle cx="8" cy="11.5" r="2.2"></circle>
-          <path d="M13.5 10h5"></path>
-          <path d="M13.5 13.5h3"></path>
-          <path d="M5.5 16c0-1.5 1.5-2.2 2.5-2.2s2.5.7 2.5 2.2"></path>
-        </svg>
-       </div>
-      </div>
-      <div class="card-content">
-       <div class="card-meta">
-        <span class="tag tag-ai">AI 應用</span>
-        <span class="tag tag-alt">商務工具</span>
-        <span class="tag">WEB</span>
-       </div>
-       <h3>
-        99名片管家
-       </h3>
-       <p>
-        AI 辨識免手打！一鍵告別手動 key 名片，極速數位建檔，自訂精準分類打造專屬人脈庫。
-       </p>
-       <a class="card-link" href="https://sunora.com.tw/magin/login.html" rel="noopener noreferrer" target="_blank">
-        查看網頁展示 ↗
-       </a>
-      </div>
-     </article>
+      <nav aria-label="主選單" class="flex items-center gap-4 text-sm font-bold text-[#39534a] sm:gap-7">
+        <a href="#projects" class="hover:underline">作品</a>
+        <a href="#skills" class="hover:underline">技能</a>
+        <a href="https://github.com/maymoss" target="_blank" rel="noopener noreferrer" class="hover:underline">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
 
-     <!-- 六壬趣味算命系統 -->
-     <article class="project-card">
-      <div aria-hidden="true" class="preview preview-blue">
-       <div class="preview-icon">
-        ☯
-       </div>
-      </div>
-      <div class="card-content">
-       <div class="card-meta">
-        <span class="tag">
-         互動網頁
-        </span>
-        <span class="tag tag-alt">
-         WEB
-        </span>
-       </div>
-       <h3>
-        六壬趣味算命系統
-       </h3>
-       <p>
-        以網頁形式呈現六壬趣味互動體驗，開啟瀏覽器即可直接使用。
-       </p>
-       <a class="card-link" href="https://lanjiji.zapto.org/liurenpro.html" rel="noopener noreferrer" target="_blank">
-        查看網頁展示 ↗
-       </a>
-      </div>
-     </article>
+    <main id="main" class="mx-auto max-w-6xl px-5 pb-16 sm:px-8 sm:pb-22">
+      <section aria-labelledby="hero-title" class="relative isolate overflow-hidden rounded-[1.75rem] bg-[#132b27] text-[#f7f8ee] lg:grid lg:min-h-[28rem] lg:grid-cols-[1.25fr_.75fr] lg:items-center">
+        <div class="relative z-10 px-6 pt-12 pb-5 sm:px-12 sm:pt-15 lg:py-16">
+          <p class="font-mono text-xs font-semibold tracking-[.24em] text-[#d1f492]">BROOKS99 / PORTFOLIO</p>
+          <h1 id="hero-title" class="mt-5 text-[clamp(1.55rem,7.65vw,4rem)] leading-[1.17] font-black tracking-tight lg:text-[clamp(2.75rem,5.15vw,4rem)]">
+            讓每個想法，<br>
+            <span class="text-[#d1f492]">成為能使用的作品。</span>
+          </h1>
+          <p class="mt-5 max-w-lg text-sm leading-7 text-[#c3d4c9] sm:text-base">這裡收錄我做過的互動網頁、Android 應用展示與企業官方網站。</p>
+          <div class="mt-7 flex flex-wrap gap-2.5 sm:gap-3">
+            <a href="#projects" class="rounded-full bg-[#d1f492] px-5 py-3 text-sm font-extrabold text-[#132b27] hover:bg-[#e2ffb6]">瀏覽作品 <span aria-hidden="true">↓</span></a>
+            <a href="#skills" class="rounded-full border border-[#7e9d8b] px-5 py-3 text-sm font-bold hover:bg-white/10">查看技能</a>
+          </div>
+        </div>
+        <div aria-hidden="true" class="relative h-40 overflow-hidden sm:h-52 lg:h-full lg:min-h-92">
+          <div class="hero-grid absolute inset-0"></div>
+          <div class="absolute inset-0 mx-auto max-w-96 lg:max-w-none">
+            <span class="orbit" style="--diameter: 46%; --dot-x: 12%; --dot-y: 14%"></span>
+            <span class="orbit" style="--diameter: 69%; --dot-x: 82%; --dot-y: 8%"></span>
+            <span class="orbit" style="--diameter: 93%; --dot-x: 16%; --dot-y: 86%"></span>
+            <span class="absolute top-1/2 left-1/2 grid size-17 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-[#c3f18566] bg-[#233f34] font-mono text-2xl font-medium text-[#d1f492] shadow-[0_0_50px_#c3f18535] sm:size-24 sm:text-3xl">&lt;/&gt;</span>
+          </div>
+        </div>
+      </section>
 
-     <!-- 六壬趣味算命・安卓展示 -->
-     <article class="project-card">
-      <div aria-hidden="true" class="preview preview-violet">
-       <div class="preview-icon">
-        ▣
-       </div>
-      </div>
-      <div class="card-content">
-       <div class="card-meta">
-        <span class="tag">
-         趣味應用
-        </span>
-        <span class="tag tag-alt">
-         ANDROID 展示
-        </span>
-       </div>
-       <h3>
-        六壬趣味算命・安卓展示
-       </h3>
-       <p>
-        六壬趣味算命系統的 Android 版本展示頁，了解行動端作品。
-       </p>
-       <a class="card-link" href="https://lanjiji.zapto.org/quweishensuanliuren.html" rel="noopener noreferrer" target="_blank">
-        查看安卓展示 ↗
-       </a>
-      </div>
-     </article>
+      <section id="projects" aria-labelledby="projects-title" class="mt-15 scroll-mt-6 sm:mt-20">
+        <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-3 border-b border-[#d9dfd4] pb-5">
+          <h2 id="projects-title" class="text-3xl font-black tracking-tight sm:text-4xl">專案作品</h2>
+          <p class="font-mono text-sm font-semibold text-[#4e655b]" role="status">{{ filteredProjects.length }} 件作品</p>
+        </div>
+        <div role="group" aria-label="依類別篩選作品" class="mt-5 mb-6 flex flex-wrap gap-2">
+          <button
+            v-for="category in categories"
+            :key="category"
+            type="button"
+            :aria-pressed="activeCategory === category"
+            class="cursor-pointer rounded-full border border-[#cbd6ca] px-4 py-2 text-sm font-bold text-[#355146] hover:border-[#427057] aria-pressed:border-[#1b3530] aria-pressed:bg-[#1b3530] aria-pressed:text-white"
+            @click="activeCategory = category"
+          >{{ category }}</button>
+        </div>
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <article v-for="project in filteredProjects" :key="project.title" class="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-[#dce2d7] bg-white">
+            <div
+              aria-hidden="true"
+              class="project-preview relative isolate grid h-36 place-items-center overflow-hidden sm:h-40"
+              :style="{ '--preview-bg': palettes[project.category].background, '--preview-ink': palettes[project.category].ink }"
+            >
+              <div v-if="project.image && !failedImages[project.title]" class="z-10 grid h-22 w-28 place-items-center rounded-xl bg-white/80 p-2">
+                <img :src="project.image" alt="" width="96" height="72" loading="lazy" class="h-[72px] w-full object-contain" @error="failedImages[project.title] = true">
+              </div>
+              <span v-else class="relative font-mono text-4xl font-black">{{ project.mark }}</span>
+            </div>
+            <div class="flex flex-1 flex-col p-5 sm:p-6">
+              <p class="text-xs font-bold text-[#49695a]">{{ project.category }}</p>
+              <h3 class="mt-2 text-lg font-black">{{ project.title }}</h3>
+              <p class="mt-2 mb-5 text-sm leading-6 text-[#505e55]">{{ project.description }}</p>
+              <a
+                :href="project.url"
+                :aria-label="project.action + '：' + project.title + '（另開分頁）'"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-auto w-fit text-sm font-extrabold text-[#285641] underline decoration-[#a8bfb1] underline-offset-4 hover:decoration-current"
+              >{{ project.action }} <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+      </section>
 
-     <!-- 知達工藝會館 -->
-     <article class="project-card">
-      <div aria-hidden="true" class="preview preview-green">
-       <div class="preview-icon">
-        <img src="https://www.booking-wise0.com.tw/zhida/zida/images/logo.png" alt="知達工藝會館">
-       </div>
-      </div>
-      <div class="card-content">
-       <div class="card-meta">
-        <span class="tag">
-         官方網站
-        </span>
-        <span class="tag tag-alt">
-         企業形象
-        </span>
-       </div>
-       <h3>
-        知達工藝會館
-       </h3>
-       <p>
-        知達工藝會館官方網站案例，呈現品牌資訊與網站服務入口。
-       </p>
-       <a class="card-link" href="https://www.booking-wise0.com.tw/zhida/zida/" rel="noopener noreferrer" target="_blank">
-        前往官方網站 ↗
-       </a>
-      </div>
-     </article>
+      <section id="skills" aria-labelledby="skills-title" class="mt-15 scroll-mt-6 rounded-[1.75rem] border border-[#dce2d7] bg-[#eff2e8] p-6 sm:mt-20 sm:p-10">
+        <h2 id="skills-title" class="text-3xl font-black tracking-tight sm:text-4xl">技能</h2>
+        <div class="mt-6 grid gap-6 sm:grid-cols-[1fr_1fr]">
+          <div v-for="group in skills" :key="group.title">
+            <h3 class="text-base font-extrabold">{{ group.title }}</h3>
+            <ul class="mt-3 flex flex-wrap gap-2">
+              <li v-for="name in group.names" :key="name" class="rounded-lg border border-[#d4dfd0] bg-white px-3.5 py-2 font-mono text-sm font-bold text-[#294d3b]">{{ name }}</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
 
-     <!-- 治鼎科技營造 -->
-     <article class="project-card">
-      <div aria-hidden="true" class="preview preview-amber">
-       <div class="preview-icon">
-        <img src="https://jimdandy.com.tw/jdhome/assets/img/logo_1-150x150.png" alt="治鼎科技營造">
-       </div>
+    <footer class="mx-auto max-w-6xl px-5 sm:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-t border-[#d9dfd4] py-6 text-sm text-[#4e655b]">
+        <p>© {{ year }} Brooks99</p>
+        <a href="#top" class="font-bold hover:underline">回到頂端 <span aria-hidden="true">↑</span></a>
       </div>
-      <div class="card-content">
-       <div class="card-meta">
-        <span class="tag">
-         官方網站
-        </span>
-        <span class="tag tag-alt">
-         企業形象
-        </span>
-       </div>
-       <h3>
-        治鼎科技營造
-       </h3>
-       <p>
-        治鼎科技營造官方網站案例，展示企業品牌與對外資訊。
-       </p>
-       <a class="card-link" href="https://jimdandy.com.tw/jdhome/" rel="noopener noreferrer" target="_blank">
-        前往官方網站 ↗
-       </a>
-      </div>
-     </article>
+    </footer>
+  </div>
 
-     <!-- 森曜永續管理顧問有限公司 -->
-     <article class="project-card">
-      <div aria-hidden="true" class="preview preview-amber">
-       <div class="preview-icon">
-        <img src="https://sunora.com.tw/sunora/images/Logo3.png" alt="森曜永續管理顧問有限公司">
-       </div>
-      </div>
-      <div class="card-content">
-       <div class="card-meta">
-        <span class="tag">
-         官方網站
-        </span>
-        <span class="tag tag-alt">
-         企業形象
-        </span>
-       </div>
-       <h3>
-        森曜永續管理顧問有限公司
-       </h3>
-       <p>
-        森曜官方網站案例，展示企業品牌與對外資訊。
-       </p>
-       <a class="card-link" href="https://sunora.com.tw/sunora/index.html?action=actv" rel="noopener noreferrer" target="_blank">
-        前往官方網站 ↗
-       </a>
-      </div>
-     </article>
-     </article>
-
-     <!-- 青春猜拳大對決 -->
-     <article class="project-card">
-      <div aria-hidden="true" class="preview preview-amber">
-       <div class="preview-icon">
-        🌸
-       </div>
-      </div>
-      <div class="card-content">
-       <div class="card-meta">
-        <span class="tag">
-         趣味小遊戲
-        </span>
-        <span class="tag tag-alt">
-         遊戲
-        </span>
-       </div>
-       <h3>
-        青春猜拳大對決
-       </h3>
-       <p>
-        與電腦猜拳小遊戲。
-       </p>
-       <a class="card-link" href="https://lanjiji.zapto.org/CLASS/JS/srppaly.html" rel="noopener noreferrer" target="_blank">
-        前往遊玩 ↗
-       </a>
-      </div>
-     </article>
-     </article>
-
-     <!-- 基礎計算機 -->
-     <article class="project-card">
-      <div aria-hidden="true" class="preview preview-amber">
-       <div class="preview-icon">
-        🔢
-       </div>
-      </div>
-      <div class="card-content">
-       <div class="card-meta">
-        <span class="tag">
-         商務
-        </span>
-        <span class="tag tag-alt">
-         應用工具
-        </span>
-       </div>
-       <h3>
-        基礎計算機
-       </h3>
-       <p>
-        基本計算加、減、乘、除、取餘數。
-       </p>
-       <a class="card-link" href="https://lanjiji.zapto.org/CLASS/JS/calculator.html" rel="noopener noreferrer" target="_blank">
-        前往網站 ↗
-       </a>
-      </div>
-     </article>
-
-     <!-- 骰子小遊戲 -->
-     <article class="project-card">
-      <div aria-hidden="true" class="preview preview-amber">
-       <div class="preview-icon">
-        🎲
-       </div>
-      </div>
-      <div class="card-content">
-       <div class="card-meta">
-        <span class="tag">
-         趣味小遊戲
-        </span>
-        <span class="tag tag-alt">
-         遊戲
-        </span>
-       </div>
-       <h3>
-        骰子小遊戲
-       </h3>
-       <p>
-        一次骰15次，只要三個相同的就會出現提示。
-       </p>
-       <a class="card-link" href="https://lanjiji.zapto.org/CLASS/JS/shzizi.html" rel="noopener noreferrer" target="_blank">
-        前往網站 ↗
-       </a>
-      </div>
-     </article>
-
-     <!-- 天氣小卡片 -->
-     <article class="project-card">
-      <div aria-hidden="true" class="preview preview-amber">
-       <div class="preview-icon">
-        ☀️
-       </div>
-      </div>
-      <div class="card-content">
-       <div class="card-meta">
-        <span class="tag">
-         商務
-        </span>
-        <span class="tag tag-alt">
-         應用工具
-        </span>
-       </div>
-       <h3>
-        天氣小卡片
-       </h3>
-       <p>
-        查詢縣市的天氣。
-       </p>
-       <a class="card-link" href="https://lanjiji.zapto.org/CLASS/JS/winter.html" rel="noopener noreferrer" target="_blank">
-        前往網站 ↗
-       </a>
-      </div>
-     </article>
-     
-
-    </div>
-   </section>
-  </main>
-  <footer class="container footer">
-   <p>
-    ©
-    <span id="year">
-     2026
-    </span>
-    <strong>
-     Brooks99
-    </strong>
-    . All rights reserved.
-   </p>
-   <p>
-    用程式，讓創意成真。
-   </p>
-  </footer>
   <script>
-   document.getElementById('year').textContent=new Date().getFullYear();
+    const projects = [
+      {
+        title: '99名片管家',
+        category: '網頁工具',
+        mark: 'ID',
+        image: './img/99-removebg-preview.png',
+        description: '用 AI 辨識紙本名片，快速建立數位資料並自訂分類。',
+        url: 'https://sunora.com.tw/magin/login.html',
+        action: '查看網頁展示',
+      },
+      {
+        title: '六壬趣味算命系統',
+        category: '網頁工具',
+        mark: '☯',
+        description: '以網頁呈現六壬趣味互動，開啟瀏覽器即可使用。',
+        url: './liurenpro.html',
+        action: '查看網頁展示',
+      },
+      {
+        title: '六壬趣味算命・安卓展示',
+        category: 'Android',
+        mark: 'APP',
+        description: '六壬趣味算命系統的 Android 版本展示。',
+        url: './quweishensuanliuren.html',
+        action: '查看安卓展示',
+      },
+      {
+        title: '知達工藝會館',
+        category: '企業網站',
+        mark: '知達',
+        image: 'https://www.booking-wise0.com.tw/zhida/zida/images/logo.png',
+        description: '知達工藝會館官方網站，呈現品牌資訊與網站服務入口。',
+        url: 'https://www.booking-wise0.com.tw/zhida/zida/',
+        action: '前往官方網站',
+      },
+      {
+        title: '治鼎科技營造',
+        category: '企業網站',
+        mark: '治鼎',
+        image: 'https://jimdandy.com.tw/jdhome/assets/img/logo_1-150x150.png',
+        description: '治鼎科技營造官方網站，展示企業品牌與對外資訊。',
+        url: 'https://jimdandy.com.tw/jdhome/',
+        action: '前往官方網站',
+      },
+      {
+        title: '森曜永續管理顧問有限公司',
+        category: '企業網站',
+        mark: '森曜',
+        image: 'https://sunora.com.tw/sunora/images/Logo3.png',
+        description: '森曜官方網站，展示企業品牌與對外資訊。',
+        url: 'https://sunora.com.tw/sunora/index.html?action=actv',
+        action: '前往官方網站',
+      },
+      {
+        title: '青春猜拳大對決',
+        category: '小遊戲',
+        mark: '✊',
+        description: '選擇剪刀、石頭或布，和電腦來一場猜拳對決。',
+        url: './CLASS/JS/srppaly.html',
+        action: '前往遊玩',
+      },
+      {
+        title: '基礎計算機',
+        category: '網頁工具',
+        mark: '+ −',
+        description: '支援加、減、乘、除及取餘數的網頁計算機。',
+        url: './CLASS/JS/calculator.html',
+        action: '開啟計算機',
+      },
+      {
+        title: '骰子小遊戲',
+        category: '小遊戲',
+        mark: '⚄',
+        description: '一輪擲 15 次骰子，出現三個相同點數時會顯示提示。',
+        url: './CLASS/JS/shzizi.html',
+        action: '前往遊玩',
+      },
+      {
+        title: '天氣小卡片',
+        category: '網頁工具',
+        mark: '☀',
+        description: '選擇縣市，查看當地天氣。',
+        url: './CLASS/JS/winter.html',
+        action: '開啟天氣卡片',
+      },
+    ];
+
+    const palettes = {
+      '網頁工具': { background: '#e1efde', ink: '#386450' },
+      'Android': { background: '#e9e6f4', ink: '#544875' },
+      '企業網站': { background: '#f0ebde', ink: '#685734' },
+      '小遊戲': { background: '#f7e5df', ink: '#85483d' },
+    };
+
+    const skills = [
+      { title: '程式語言', names: ['JavaScript', 'PHP', 'C#'] },
+      { title: '網頁技術', names: ['HTML', 'CSS', 'Vue.js', 'Tailwind CSS'] },
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!window.Vue) return;
+
+      Vue.createApp({
+        data() {
+          return {
+            categories: ['全部', ...Object.keys(palettes)],
+            activeCategory: '全部',
+            failedImages: {},
+            palettes,
+            skills,
+            year: new Date().getFullYear(),
+          };
+        },
+        computed: {
+          filteredProjects() {
+            return this.activeCategory === '全部'
+              ? projects
+              : projects.filter(project => project.category === this.activeCategory);
+          },
+        },
+      }).mount('#app');
+
+      document.getElementById('load-status').hidden = true;
+    });
   </script>
- </body>
+</body>
 </html>
