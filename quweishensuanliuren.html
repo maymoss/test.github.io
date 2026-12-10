@@ -1,96 +1,177 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-Hant-TW">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050b17">
+  <meta name="description" content="時辰神算：六壬趣玩 Android 版加入測試說明。">
   <link rel="icon" href="https://lanjiji.zapto.org/9ghfo-83t22-001.ico" type="image/png" sizes="32x32">
-  <title>時辰神算：六壬趣玩</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <title>時辰神算：六壬趣玩｜Android 測試說明</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
   <style>
-    body { 
-      font-family: '微軟正黑體', 'Microsoft JhengHei', sans-serif; 
-      line-height: 1.6; 
-      padding: 20px; 
-      background-color: #f8f9fa;
+    :root {
+      color-scheme: dark;
+      --bg: #050b17;
+      --panel: #0a1730;
+      --panel-2: #0d1e3d;
+      --line: #17335c;
+      --line-strong: #25508a;
+      --cyan: #3be3ff;
+      --blue: #4b8dff;
+      --teal: #2dd4bf;
+      --text: #e8f2ff;
+      --muted: #8ba6c9;
+      --font-display: "Chakra Petch", "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+      --font-body: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
     }
-    .result-box { 
-      border: 1px solid #dee2e6; 
-      padding: 20px; 
-      margin-bottom: 20px; 
-      border-radius: 8px; 
-      background-color: white;
-      box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(60rem 32rem at 78% -8%, #12408055, transparent 70%),
+        radial-gradient(40rem 26rem at -5% 30%, #0b5f7a30, transparent 70%),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
     }
-    h2 { 
-			font-weight: bold;
-      color: #f50d8f; 
-      border-bottom: 1px solid #eee; 
-      padding-bottom: 10px; 
-      margin-bottom: 15px;
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(#3be3ff0d 1px, transparent 1px),
+        linear-gradient(90deg, #3be3ff0d 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: linear-gradient(#000 0%, transparent 70%);
+      -webkit-mask-image: linear-gradient(#000 0%, transparent 70%);
+      pointer-events: none;
     }
-		h5 {
-			font-weight: bold;
-			color: #0a58ca;
-			margin-top:15 px;
-		}
-    strong { color: #001fff; }
-    img {
-      max-width: 100%;
-      height: auto;
-      display: block;
-      margin: 20px auto;
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 4px; }
+    .wrap { width: min(860px, calc(100% - 40px)); margin-inline: auto; }
+
+    .site-header { border-bottom: 1px solid var(--line); background: #050b17cc; backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 20; }
+    .topbar { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; letter-spacing: .04em; }
+    .brand img { width: 32px; height: 32px; border-radius: 8px; object-fit: cover; box-shadow: 0 0 0 1px var(--line-strong), 0 0 18px #3be3ff40; }
+    .back { font-size: .9rem; font-weight: 700; color: var(--muted); text-decoration: none; border-bottom: 1px solid transparent; }
+    .back:hover { color: var(--cyan); border-color: var(--cyan); }
+
+    .hero { padding: 56px 0 36px; display: flex; align-items: center; gap: 28px; }
+    .logo { width: 112px; height: 112px; flex: none; border-radius: 24px; object-fit: cover; box-shadow: 0 0 0 1px var(--line-strong), 0 0 40px #3be3ff40, 0 18px 40px #00000066; }
+    .hero h1 { font-family: var(--font-display); font-size: clamp(1.8rem, 5vw, 2.8rem); line-height: 1.2; margin: 0 0 10px; font-weight: 700; }
+    .hero h1 span { background: linear-gradient(90deg, var(--cyan), var(--blue)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero p { margin: 0; color: var(--muted); }
+
+    .panel { background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--line-strong); border-radius: 14px; padding: 28px; margin-bottom: 20px; box-shadow: 0 0 0 1px #3be3ff10, 0 24px 60px #00000055; }
+    .panel > h2 { margin: 0 0 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); font-family: var(--font-display); font-size: 1.3rem; }
+    .panel p { margin: 0 0 12px; }
+    .note { color: var(--muted); font-size: .9rem; }
+
+    .spec { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 18px 0 8px; }
+    .spec div { border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; background: #081329; }
+    .spec dt { font-size: .8rem; color: var(--muted); margin: 0 0 2px; }
+    .spec dd { margin: 0; font-weight: 700; color: var(--cyan); }
+
+    .steps { list-style: none; margin: 22px 0 0; padding: 0; counter-reset: step; display: grid; gap: 0; }
+    .steps > li { position: relative; padding: 0 0 26px 52px; counter-increment: step; }
+    .steps > li:last-child { padding-bottom: 0; }
+    .steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--cyan); background: var(--panel); color: var(--cyan); font-family: var(--font-mono); font-weight: 700; box-shadow: 0 0 14px #3be3ff40; }
+    .steps > li::after { content: ""; position: absolute; left: 16px; top: 38px; bottom: 4px; width: 1px; background: linear-gradient(var(--line-strong), var(--line)); }
+    .steps > li:last-child::after { display: none; }
+    .steps h3 { margin: 3px 0 4px; font-size: 1.05rem; }
+    .steps p { margin: 0 0 10px; }
+
+    .btn { display: inline-flex; align-items: center; max-width: 100%; min-height: 42px; padding: 8px 16px; border-radius: 8px; border: 1px solid var(--line-strong); background: #3be3ff10; color: var(--cyan); font-family: var(--font-mono); font-size: .8rem; font-weight: 700; text-decoration: none; overflow-wrap: anywhere; transition: box-shadow .2s, border-color .2s, background .2s; }
+    .btn:hover { border-color: var(--cyan); background: #3be3ff1f; box-shadow: 0 0 22px #3be3ff40; }
+    .btn-solid { background: linear-gradient(90deg, var(--cyan), var(--blue)); color: #03111f; border-color: transparent; font-family: var(--font-body); font-size: .92rem; }
+    .btn-solid:hover { box-shadow: 0 0 28px #3be3ff66; background: linear-gradient(90deg, var(--cyan), var(--blue)); }
+
+    .shot { display: block; width: 100%; height: auto; margin: 18px auto 0; border-radius: 10px; border: 1px solid var(--line-strong); }
+    hr { border: 0; border-top: 1px solid var(--line); margin: 22px 0; }
+
+    footer { border-top: 1px solid var(--line); margin-top: 28px; }
+    .foot { padding: 24px 0 40px; text-align: center; color: var(--muted); font-size: .88rem; }
+    .foot p { margin: 0; }
+    .foot strong { color: var(--text); }
+
+    @media (max-width: 600px) {
+      .hero { flex-direction: column; text-align: center; padding-top: 40px; }
+      .logo { width: 96px; height: 96px; }
+      .panel { padding: 22px 18px; }
+      .spec { grid-template-columns: 1fr; }
     }
-		.fntcolo{
-			color: #f50d8f;
-		}
-		.fntbd{
-			font-weight: bold;
-		}
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
   </style>
 </head>
 <body>
-  <div id="app">
-    <div class="container">
-      <img src="https://lanjiji.zapto.org/9ghfo-83t22-001.ico" alt="APP說明圖片" class="img-fluid">
-      <h1 class="text-center mb-4">時辰神算：六壬趣玩</h1>
-      
-      <!-- 加入測試說明 -->
-      <div class="result-box">
-        <h2>加入測試說明</h2>
-        <div class="mb-3">
-           <p>這陣子寫了一個簡單的趣味算命APP，歡迎大家加入測試....謝謝</p>
-           <p>註:每天執行APP程式一次或兩次,可以順便測試裡面所有功能看看有沒有什麼問題.</p>
-           <p>可以在GOOGLE群組留言</p>
-          <hr/>
-           <p><strong class="fntbd">手機系統:</strong> <strong class="fntcolo">Android 8.0 以上版本</strong></p>
-           <p><strong class="fntbd">國家/地區:</strong> <strong class="fntcolo">台灣、中國、香港、馬來西亞</strong></p>
-          <hr/>
-           <p><h5>步驟1：加入測試群組</h5></p>
-					 <p><a href="https://groups.google.com/g/brookssixtain" target="_blank" class="btn btn-outline-primary">https://groups.google.com/g/brookssixtain</a></p>
-          
-           <p><h5>步驟2：成為測試員(按 BECOME A TESTER)</h5></p>
-           <p>(註:按鈕在畫面最下面,一定要同意成為測試員才可安裝APP)</p>
-           <p><a href="https://play.google.com/apps/testing/com.brooks.sixtain2025" target="_blank" class="btn btn-outline-primary">https://play.google.com/apps/testing/com.brooks.sixtain2025</a></p>
-          
-           <p><h5>步驟3：安裝APP軟體</h5></p>
-           <p>(註:點擊 [請在 Google Play 上下載] 後按 [安裝] 即可安裝APP)</p>
-           <p><a href="https://play.google.com/store/apps/details?id=com.brooks.sixtain2025" target="_blank" class="btn btn-outline-primary">https://play.google.com/store/apps/details?id=com.brooks.sixtain2025</a></p>
-        </div>
-				<hr/>
-				<p><a href="https://lanjiji.zapto.org/APP說明.jpg" target="_blank" class="btn btn-outline-primary">APP說明圖片</a></p>
-        <!-- 修正圖片部分 -->
-        <img src="https://lanjiji.zapto.org/APP說明.jpg" alt="APP說明圖片" class="img-fluid">
-      </div>
+  <header class="site-header">
+    <div class="wrap topbar">
+      <a class="brand" href="./index.html"><img src="https://lanjiji.zapto.org/9ghfo-83t22-001.ico" alt="" width="32" height="32">Brooks99</a>
+      <a class="back" href="./index.html">← 回作品集</a>
     </div>
-  </div>
+  </header>
 
-</body>
-<footer>
-  <div class="container my-auto">
-    <div class="text-center my-auto copyright">
-      <p>© <span>Copyright 2025</span> <strong class="px-1 sitename">Brooks</strong> <span>All Rights Reserved</span></p>
+  <main class="wrap">
+    <section class="hero">
+      <img class="logo" src="https://lanjiji.zapto.org/9ghfo-83t22-001.ico" alt="時辰神算：六壬趣玩 APP 圖示" width="112" height="112">
+      <div>
+        <h1><span>時辰神算</span>：六壬趣玩</h1>
+        <p>Android 版加入測試說明</p>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="test-title">
+      <h2 id="test-title">加入測試說明</h2>
+      <p>這陣子寫了一個簡單的趣味算命 APP，歡迎大家加入測試....謝謝</p>
+      <p class="note">註：每天執行 APP 程式一次或兩次，可以順便測試裡面所有功能看看有沒有什麼問題。</p>
+      <p class="note">可以在 GOOGLE 群組留言。</p>
+
+      <dl class="spec">
+        <div><dt>手機系統</dt><dd>Android 8.0 以上版本</dd></div>
+        <div><dt>國家／地區</dt><dd>台灣、中國、香港、馬來西亞</dd></div>
+      </dl>
+
+      <hr>
+
+      <ol class="steps">
+        <li>
+          <h3>加入測試群組</h3>
+          <p><a class="btn" href="https://groups.google.com/g/brookssixtain" target="_blank" rel="noopener noreferrer">https://groups.google.com/g/brookssixtain</a></p>
+        </li>
+        <li>
+          <h3>成為測試員（按 BECOME A TESTER）</h3>
+          <p class="note">註：按鈕在畫面最下面，一定要同意成為測試員才可安裝 APP。</p>
+          <p><a class="btn" href="https://play.google.com/apps/testing/com.brooks.sixtain2025" target="_blank" rel="noopener noreferrer">https://play.google.com/apps/testing/com.brooks.sixtain2025</a></p>
+        </li>
+        <li>
+          <h3>安裝 APP 軟體</h3>
+          <p class="note">註：點擊 [請在 Google Play 上下載] 後按 [安裝] 即可安裝 APP。</p>
+          <p><a class="btn" href="https://play.google.com/store/apps/details?id=com.brooks.sixtain2025" target="_blank" rel="noopener noreferrer">https://play.google.com/store/apps/details?id=com.brooks.sixtain2025</a></p>
+        </li>
+      </ol>
+
+      <hr>
+
+      <p><a class="btn btn-solid" href="https://lanjiji.zapto.org/APP說明.jpg" target="_blank" rel="noopener noreferrer">APP 說明圖片</a></p>
+      <img class="shot" src="https://lanjiji.zapto.org/APP說明.jpg" alt="APP 說明圖片" loading="lazy">
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <p>© Copyright 2025 <strong>Brooks</strong> All Rights Reserved</p>
     </div>
-  </div>
-</footer>
+  </footer>
+</body>
 </html>
